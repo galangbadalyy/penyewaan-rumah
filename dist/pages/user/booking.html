@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Properti - Penyewaan Rumah</title>
+
+    <link rel="stylesheet" href="../../output.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800">
+
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="../../index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <img id="navbar-logo" src="../../public/img/logo3.png"
+                        class="h-10 w-auto origin-left scale-[1.8] object-contain" alt="Logo" />
+                </a>
+                <div class="flex items-center space-x-6">
+                    <a href="../../index.html"
+                        class="text-slate-500 hover:text-blue-600 text-sm font-medium">Beranda</a>
+                    <div class="flex items-center gap-3 pl-6 border-l border-slate-200">
+                        <div class="text-right hidden md:block">
+                            <p class="nav-link relative text-blue-600 transition">Andini Putri</p>
+                        </div>
+                        <img src="https://ui-avatars.com/api/?name=Andini+Putri&background=2563eb&color=fff"
+                            class="h-10 w-10 rounded-full ring-2 ring-white shadow-sm cursor-pointer hover:ring-blue-600 transition"
+                            alt="Profil">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <div class="flex items-center justify-between mb-8">
+            <nav class="flex text-sm text-slate-500">
+                <a href="../../index.html" class="hover:text-blue-600">Beranda</a>
+                <span class="mx-2">/</span>
+                <span>Booking</span>
+            </nav>
+            <a href="javascript:history.back()" class="text-sm text-blue-600 hover:underline font-medium">
+                <i class="fas fa-arrow-left mr-1"></i> Kembali ke Detail
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+            <div class="lg:col-span-2 space-y-8">
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <span
+                            class="flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-600 text-sm">1</span>
+                        Informasi Penyewa
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Nama Lengkap (Sesuai
+                                KTP)</label>
+                            <input id="inputNama" type="text" placeholder="Contoh: Budi Santoso"
+                                class="w-full rounded-lg border-slate-300 focus:border-blue-500 focus:ring-blue-500 text-sm py-3 px-4 bg-slate-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Nomor WhatsApp</label>
+                            <input id="inputWA" type="tel" placeholder="0812..."
+                                class="w-full rounded-lg border-slate-300 focus:border-blue-500 focus:ring-blue-500 text-sm py-3 px-4 bg-slate-50">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Email</label>
+                            <input id="inputEmail" type="email" placeholder="email@contoh.com"
+                                class="w-full rounded-lg border-slate-300 focus:border-blue-500 focus:ring-blue-500 text-sm py-3 px-4 bg-slate-50">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Upload Foto KTP</label>
+                            <div
+                                class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-slate-300 border-dashed rounded-lg hover:bg-slate-50 transition cursor-pointer">
+                                <div class="space-y-1 text-center">
+                                    <i class="fas fa-id-card text-slate-400 text-3xl mb-2"></i>
+                                    <div class="flex text-sm text-slate-600">
+                                        <span
+                                            class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500">
+                                            <span>Upload file</span>
+                                        </span>
+                                        <p class="pl-1">atau drag and drop</p>
+                                    </div>
+                                    <p class="text-xs text-slate-500">PNG, JPG, up to 5MB</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <span
+                            class="flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-600 text-sm">2</span>
+                        Detail Waktu
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Tanggal Check-in</label>
+                            <input type="date"
+                                class="w-full rounded-lg border-slate-300 focus:border-blue-500 focus:ring-blue-500 text-sm py-3 px-4 bg-slate-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Durasi Sewa (Tahun)</label>
+                            <select id="durationSelect"
+                                class="w-full rounded-lg border-slate-300 focus:border-blue-500 focus:ring-blue-500 text-sm py-3 px-4 bg-slate-50">
+                                <option value="1">1 Tahun</option>
+                                <option value="2">2 Tahun</option>
+                                <option value="3">3 Tahun</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Catatan Tambahan
+                                (Opsional)</label>
+                            <textarea rows="3" placeholder="Misal: Saya akan membawa hewan peliharaan..."
+                                class="w-full rounded-lg border-slate-300 focus:border-blue-500 focus:ring-blue-500 text-sm py-3 px-4 bg-slate-50"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <span
+                            class="flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-600 text-sm">3</span>
+                        Metode Pembayaran
+                    </h2>
+
+                    <div class="space-y-3">
+                        <label
+                            class="flex items-center justify-between p-4 border border-slate-200 rounded-lg cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="payment"
+                                    class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500" checked>
+                                <span class="font-medium text-slate-700">Transfer Bank (BCA/Mandiri)</span>
+                            </div>
+                            <i class="fas fa-university text-slate-400"></i>
+                        </label>
+
+                        <label
+                            class="flex items-center justify-between p-4 border border-slate-200 rounded-lg cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="payment"
+                                    class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="font-medium text-slate-700">Kartu Kredit / Debit</span>
+                            </div>
+                            <div class="flex gap-2 text-slate-400 text-xl">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                            </div>
+                        </label>
+
+                        <label
+                            class="flex items-center justify-between p-4 border border-slate-200 rounded-lg cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="payment"
+                                    class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="font-medium text-slate-700">E-Wallet (GoPay/OVO)</span>
+                            </div>
+                            <i class="fas fa-wallet text-slate-400"></i>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-lg border border-slate-200 sticky top-24 overflow-hidden">
+
+                    <div class="relative h-40">
+                        <img id="summaryImage" src="" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 id="summaryTitle" class="font-bold text-lg leading-tight">Memuat...</h3>
+                            <p id="summaryLocation" class="text-xs opacity-90 text-slate-200"><i
+                                    class="fas fa-map-marker-alt mr-1"></i> ...</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <h4 class="font-bold text-slate-900 mb-4">Rincian Harga</h4>
+
+                        <div class="space-y-3 text-sm text-slate-600 mb-6 border-b border-slate-100 pb-6">
+                            <div class="flex justify-between">
+                                <span>Harga Sewa (1 Tahun)</span>
+                                <span id="summaryPrice" class="font-medium text-slate-800">Rp 0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Biaya Layanan</span>
+                                <span class="font-medium text-slate-800">Rp 250.000</span>
+                            </div>
+                            <div class="flex justify-between text-green-600">
+                                <span>Diskon</span>
+                                <span class="font-medium">- Rp 0</span>
+                            </div>
+                            <div class="flex justify-between pt-2 border-t border-dashed border-slate-200">
+                                <span>Deposit (Dikembalikan)</span>
+                                <span class="font-medium text-slate-800">Rp 1.000.000</span>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-bold text-slate-900">Total Bayar</span>
+                            <span id="summaryTotal" class="text-2xl font-bold text-blue-600">Rp 0</span>
+                        </div>
+
+                        <button id="payButton"
+                            class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-xl shadow-lg hover:bg-blue-700 transition transform hover:-translate-y-0.5 mb-3 flex justify-center items-center gap-2">
+                            <i class="fas fa-lock"></i>
+                            <span>Bayar Sekarang</span>
+                        </button>
+
+                        <p class="text-center text-xs text-slate-400">
+                            Transaksi dijamin aman dengan enkripsi SSL 256-bit.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer id="kontak" class="bg-slate-900 px-6 py-16 text-slate-300">
+        <div class="mx-auto max-w-6xl">
+            <div class="mb-12 grid grid-cols-1 gap-12 md:grid-cols-4">
+                <!-- Company Info -->
+                <div>
+                    <div class="mb-4 flex items-center gap-2">
+                        <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+                            <img src="../../public/img/logo.png"
+                                class="h-10 w-auto origin-left scale-[1.8] object-contain" alt="Logo" />
+                        </a>
+                    </div>
+                    <p class="text-slate-400">Partner terpercaya kamu dalam mencari rumah impian.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="mb-4 font-semibold text-white">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-blue-500">Beranda</a></li>
+                        <li>
+                            <a href="#sewa" class="hover:text-blue-500">Properti</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="mb-4 font-semibold text-white">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-blue-500">Kontak</a></li>
+                        <li><a href="#" class="hover:text-blue-500">Blog</a></li>
+                        <li><a href="#" class="hover:text-blue-500">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="hover:text-blue-500">Privasi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div>
+                    <h4 class="mb-4 font-semibold text-white">Ikuti Kami</h4>
+                    <div class="flex gap-4">
+                        <a
+                            class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 transition hover:bg-blue-500"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a
+                            class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 transition hover:bg-blue-500"><i
+                                class="fab fa-twitter"></i></a>
+                        <a
+                            class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 transition hover:bg-blue-500"><i
+                                class="fab fa-instagram"></i></a>
+                        <a
+                            class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 transition hover:bg-blue-500"><i
+                                class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-slate-700 pt-8 text-center">
+                <p class="text-slate-400">&copy; 2025 Penyewaan Rumah. Hak cipta dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. DATABASE PROPERTI ---
+        const propertyDatabase = {
+            'apartemen': {
+                name: "Modern Apartment Margonda",
+                location: "Margonda, Depok",
+                price: 400000000,
+                image: "../../public/img/rumah2.jpeg"
+            },
+            'villa': {
+                name: "Luxury Villa Kemang",
+                location: "Kemang, Jakarta Selatan",
+                price: 1200000000,
+                image: "../../public/img/rumah3.jpeg"
+            },
+            'rumah': {
+                name: "Green House BSD City",
+                location: "BSD City, Tangerang",
+                price: 850000000,
+                image: "../../public/img/rumah1.jpeg"
+            }
+        };
+
+        // --- 2. FORMATTER RUPIAH ---
+        const formatRupiah = (angka) => {
+            return new Intl.NumberFormat("id-ID", {
+                style: "currency",
+                currency: "IDR",
+                maximumFractionDigits: 0
+            }).format(angka);
+        };
+
+        // --- 3. RENDER DATA HALAMAN ---
+        function loadBookingData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id') || 'apartemen';
+            const data = propertyDatabase[id];
+
+            if (data) {
+                document.getElementById('summaryImage').src = data.image;
+                document.getElementById('summaryTitle').innerText = data.name;
+                document.getElementById('summaryLocation').innerHTML = `<i class="fas fa-map-marker-alt mr-1"></i> ${data.location}`;
+                document.getElementById('summaryPrice').dataset.basePrice = data.price;
+                calculateTotal();
+            }
+        }
+
+        // --- 4. KALKULASI HARGA ---
+        function calculateTotal() {
+            const priceEl = document.getElementById('summaryPrice');
+            const durationEl = document.getElementById('durationSelect');
+            const totalEl = document.getElementById('summaryTotal');
+            const basePrice = parseInt(priceEl.dataset.basePrice || 0);
+            const duration = parseInt(durationEl.value);
+
+            // Biaya Tetap
+            const serviceFee = 250000;
+            const deposit = 1000000;
+            const totalPrice = (basePrice * duration) + serviceFee + deposit;
+
+            priceEl.innerText = formatRupiah(basePrice * duration);
+            totalEl.innerText = formatRupiah(totalPrice);
+        }
+
+        // --- 5. EVENT LISTENERS ---
+        window.addEventListener('DOMContentLoaded', loadBookingData);
+        document.getElementById('durationSelect').addEventListener('change', calculateTotal);
+
+        // --- 6. LOGIKA PEMBAYARAN PROFESSIONAL (CLEAN) ---
+        const payButton = document.getElementById('payButton');
+
+        payButton.addEventListener('click', function () {
+
+            // Validasi Input
+            const nama = document.getElementById('inputNama').value;
+            const wa = document.getElementById('inputWA').value;
+
+            if (!nama || !wa) {
+                Swal.fire({
+                    icon: 'warning', // Pakai warning warna kuning biar lebih soft daripada error merah
+                    title: 'Mohon Lengkapi Data',
+                    text: 'Nama penyewa dan nomor WhatsApp wajib diisi.',
+                    confirmButtonColor: '#fbbf24',
+                    confirmButtonText: 'Lengkapi'
+                });
+                return;
+            }
+
+            // TAHAP 1: Request Server
+            Swal.fire({
+                title: 'Memproses Pesanan',
+                text: 'Mohon tunggu sebentar...',
+                timer: 1500,
+                allowOutsideClick: false,
+                didOpen: () => { Swal.showLoading() }
+            }).then(() => {
+
+                // Generate VA & ID Transaksi
+                const vaNumber = '8806' + Math.floor(Math.random() * 10000000000);
+                const trxId = 'TRX-' + Date.now().toString().slice(-6); // ID Transaksi Unik
+                const totalBayar = document.getElementById('summaryTotal').innerText;
+
+                // TAHAP 2: Instruksi Pembayaran (Virtual Account)
+                Swal.fire({
+                    title: 'Menunggu Pembayaran',
+                    html: `
+                    <div class="text-left space-y-4">
+                        <div class="p-3 bg-slate-50 rounded border border-slate-200">
+                            <p class="text-xs text-slate-500 uppercase tracking-wide mb-1">Total Tagihan</p>
+                            <p class="text-lg font-bold text-slate-800">${totalBayar}</p>
+                        </div>
+                        
+                        <div>
+                            <p class="text-sm text-slate-600 mb-2">BCA Virtual Account:</p>
+                            <div class="flex justify-between items-center bg-white border border-slate-300 rounded px-3 py-2">
+                                <span class="font-mono text-lg font-semibold text-slate-800 select-all">${vaNumber}</span>
+                                <button onclick="navigator.clipboard.writeText('${vaNumber}');" class="text-xs font-bold text-blue-600 hover:text-blue-800 uppercase">Salin</button>
+                            </div>
+                        </div>
+                        
+                        <p class="text-xs text-slate-400 text-center">
+                            Otomatis terverifikasi dalam 10-15 menit setelah transfer.
+                        </p>
+                    </div>
+                `,
+                    showCancelButton: true,
+                    confirmButtonText: 'Saya Sudah Bayar',
+                    cancelButtonText: 'Batalkan',
+                    confirmButtonColor: '#2563eb', // Blue Corporate
+                    cancelButtonColor: '#94a3b8',
+                    allowOutsideClick: false,
+                    reverseButtons: true
+                }).then((result) => {
+
+                    // TAHAP 3: Verifikasi
+                    if (result.isConfirmed) {
+                        Swal.fire({
+                            title: 'Verifikasi Pembayaran',
+                            text: 'Sistem sedang mengecek mutasi...',
+                            timer: 2500,
+                            allowOutsideClick: false,
+                            didOpen: () => { Swal.showLoading() }
+                        }).then(() => {
+
+                            // TAHAP 4: SUKSES (CLEAN & FORMAL)
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Pembayaran Berhasil',
+                                html: `
+                                <p class="text-slate-600 mb-4">Terima kasih, Pesanan Anda akan kami proses.</p>
+                                <div class="bg-green-50 text-green-800 p-3 rounded text-sm mb-2">
+                                    <span class="font-bold">No. Ref:</span> ${trxId}
+                                </div>
+                                <p class="text-xs text-slate-400">E-Receipt telah dikirim ke WhatsApp & Email Anda.</p>
+                            `,
+                                confirmButtonText: 'Selesai',
+                                confirmButtonColor: '#10b981', // Green Emerald (Professional)
+                                allowOutsideClick: false
+                            }).then(() => {
+                                window.location.href = 'user2.html';
+                            });
+                        });
+                    }
+                });
+
+            });
+        });
+    </script>
+</body>
+
+</html>

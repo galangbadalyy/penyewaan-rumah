@@ -1,0 +1,1 @@
+console.log('Penyewaan Rumah App loaded');

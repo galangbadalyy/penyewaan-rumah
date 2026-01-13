@@ -1,0 +1,17 @@
+{
+  "name": "penyewaan_rumah",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "build": "tailwindcss -i ./src/input.css -o ./dist/output.css",
+  "watch": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "tailwindcss": "^4.1.18"
+  }
+}

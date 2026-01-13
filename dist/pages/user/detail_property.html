@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<!-- 
+    Halaman Detail Properti - Penyewaan Rumah
+    Menampilkan informasi lengkap tentang properti yang dipilih oleh pengguna,
+    termasuk gambar, spesifikasi, deskripsi, dan opsi booking.
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Properti - Penyewaan Rumah</title>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../../output.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800">
+
+    <!-- Navigation Section -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <img id="navbar-logo" src="../../public/img/logo3.png" data-scroll-src="../../public/img/logo3.png"
+                        class="h-10 w-auto origin-left scale-[1.8] object-contain" alt="Logo" />
+                </a>
+                <div class="flex items-center space-x-6">
+                    <a href="../../index.html"
+                        class="text-slate-500 hover:text-blue-600 text-sm font-medium">Beranda</a>
+                    <div class="flex items-center gap-3 pl-6 border-l border-slate-200">
+                        <div class="text-right hidden md:block">
+                            <p class="nav-link relative text-blue-600 transition">Andini Putri</p>
+                        </div>
+                        <img src="https://ui-avatars.com/api/?name=Andini+Putri&background=2563eb&color=fff"
+                            class="h-10 w-10 rounded-full ring-2 ring-white shadow-sm cursor-pointer hover:ring-blue-600 transition"
+                            alt="Profil">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Section -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- Breadcrumb Navigation -->
+        <nav class="flex mb-6 text-sm text-slate-500">
+            <a href="../index.html" class="hover:text-blue-600">Beranda</a>
+            <span class="mx-2">/</span>
+            <span id="breadcrumbLocation">Properti</span>
+            <span class="mx-2">/</span>
+            <span class="text-slate-800 font-medium" id="breadcrumbName">Memuat...</span>
+        </nav>
+
+        <!-- Property Image Gallery -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-2 h-[300px] md:h-[400px] rounded-xl overflow-hidden mb-8">
+            <div class="md:col-span-2 h-full relative group cursor-pointer">
+                <img id="mainImage" src="" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition"></div>
+            </div>
+            <div class="hidden md:flex flex-col gap-2 h-full">
+                <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&q=80"
+                    class="h-1/2 object-cover hover:opacity-90 cursor-pointer" alt="Gallery 1">
+                <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&q=80"
+                    class="h-1/2 object-cover hover:opacity-90 cursor-pointer" alt="Gallery 2">
+            </div>
+            <div class="hidden md:flex flex-col gap-2 h-full relative">
+                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&q=80"
+                    class="h-1/2 object-cover hover:opacity-90 cursor-pointer" alt="Gallery 3">
+                <div class="h-1/2 relative cursor-pointer group">
+                    <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=400&q=80"
+                        class="w-full h-full object-cover" alt="Gallery 4">
+                    <div
+                        class="absolute inset-0 bg-slate-900/50 flex items-center justify-center text-white font-medium group-hover:bg-slate-900/40 transition">
+                        +5 Foto Lainnya
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Property Details Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+            <!-- Left Column: Property Information -->
+            <div class="lg:col-span-2">
+                <!-- Property Header -->
+                <div class="mb-6 pb-6 border-b border-slate-200">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h1 id="propTitle" class="text-3xl font-bold text-slate-900 mb-2">Memuat...</h1>
+                            <p class="text-slate-500 text-lg"><i class="fas fa-map-marker-alt text-blue-600 mr-2"></i>
+                                <span id="propLocation">Memuat...</span>
+                            </p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button
+                                class="p-2 rounded-full border border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-red-500 transition"
+                                title="Tambah ke Favorit"><i class="fas fa-heart"></i></button>
+                            <button
+                                class="p-2 rounded-full border border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-blue-600 transition"
+                                title="Bagikan"><i class="fas fa-share-alt"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Specifications -->
+                <div class="flex gap-6 mb-8 text-slate-700 bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-2"><i class="fas fa-bed text-xl text-blue-600"></i> <span
+                            id="propBed" class="font-bold">0</span> <span class="text-sm">Kamar</span></div>
+                    <div class="flex items-center gap-2"><i class="fas fa-bath text-xl text-blue-600"></i> <span
+                            id="propBath" class="font-bold">0</span> <span class="text-sm">Kamar Mandi</span></div>
+                    <div class="flex items-center gap-2"><i class="fas fa-car text-xl text-blue-600"></i> <span
+                            id="propGarage" class="font-bold">0</span> <span class="text-sm">Parkir</span></div>
+                    <div class="flex items-center gap-2"><i class="fas fa-ruler-combined text-xl text-blue-600"></i>
+                        <span id="propSize" class="font-bold">0</span> <span class="text-sm">m²</span>
+                    </div>
+                </div>
+
+                <!-- Property Description -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Deskripsi Properti</h3>
+                    <p id="propDesc" class="text-slate-600 leading-relaxed mb-4">
+                        Memuat deskripsi...
+                    </p>
+                </div>
+
+                <!-- Facilities Section -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">Fasilitas Utama</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="flex items-center gap-3 text-slate-600"><i
+                                class="fas fa-wifi text-blue-600 w-5"></i> Free WiFi</div>
+                        <div class="flex items-center gap-3 text-slate-600"><i
+                                class="fas fa-swimming-pool text-blue-600 w-5"></i> Kolam Renang</div>
+                        <div class="flex items-center gap-3 text-slate-600"><i
+                                class="fas fa-dumbbell text-blue-600 w-5"></i> Gym Center</div>
+                        <div class="flex items-center gap-3 text-slate-600"><i
+                                class="fas fa-snowflake text-blue-600 w-5"></i> AC</div>
+                        <div class="flex items-center gap-3 text-slate-600"><i
+                                class="fas fa-parking text-blue-600 w-5"></i> Parkir Luas</div>
+                        <div class="flex items-center gap-3 text-slate-600"><i
+                                class="fas fa-shield-alt text-blue-600 w-5"></i> Keamanan 24 Jam</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Booking Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-lg border border-slate-200 p-6 sticky top-24">
+                    <!-- Price Display -->
+                    <div class="flex justify-between items-end mb-6">
+                        <div>
+                            <p class="text-sm text-slate-500 mb-1">Harga Sewa</p>
+                            <h2 id="propPrice" class="text-3xl font-bold text-blue-600">Rp 0</h2>
+                        </div>
+                        <span class="text-slate-500 mb-1">/ tahun</span>
+                    </div>
+
+                    <!-- Price Note -->
+                    <div class="space-y-4 mb-6">
+                        <div class="p-3 bg-blue-50 rounded-lg border border-blue-100 flex gap-3 items-start">
+                            <i class="fas fa-info-circle text-blue-600 mt-1"></i>
+                            <p class="text-xs text-blue-800 leading-relaxed">
+                                Harga belum termasuk deposit dan biaya maintenance bulanan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Booking Buttons -->
+                    <a id="btnBooking" href="#"
+                        class="block w-full text-center bg-gradient-to-r from-blue-600 to-blue-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 mb-4">
+                        <i class="fas fa-shopping-bag mr-2"></i> Booking Sekarang
+                    </a>
+                    <a href="https://wa.me/6281234567890?text=Halo%20Fafa,%20saya%20tertarik%20untuk%20sewa"
+                        target="_blank"
+                        class="block w-full text-center bg-white text-green-600 border-2 border-green-600 font-bold py-3 px-4 rounded-xl shadow-lg hover:shadow-xl hover:bg-green-50 transition transform hover:-translate-y-0.5">
+                        <i class="fab fa-whatsapp mr-2"></i> Chat via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer id="kontak" class="bg-slate-900 px-6 py-16 text-slate-300">
+        <div class="mx-auto max-w-6xl">
+            <div class="mb-12 grid grid-cols-1 gap-12 md:grid-cols-4">
+                <!-- Company Info -->
+                <div>
+                    <div class="mb-4 flex items-center gap-2">
+                        <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+                            <img src="../../public/img/logo.png"
+                                class="h-10 w-auto origin-left scale-[1.8] object-contain" alt="Logo" />
+                        </a>
+                    </div>
+                    <p class="text-slate-400">Partner terpercaya kamu dalam mencari rumah impian.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="mb-4 font-semibold text-white">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-blue-500">Beranda</a></li>
+                        <li>
+                            <a href="#sewa" class="hover:text-blue-500">Properti</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="mb-4 font-semibold text-white">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-blue-500">Kontak</a></li>
+                        <li><a href="#" class="hover:text-blue-500">Blog</a></li>
+                        <li><a href="#" class="hover:text-blue-500">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="hover:text-blue-500">Privasi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div>
+                    <h4 class="mb-4 font-semibold text-white">Ikuti Kami</h4>
+                    <div class="flex gap-4">
+                        <a
+                            class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 transition hover:bg-blue-500"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a
+                            class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 transition hover:bg-blue-500"><i
+                                class="fab fa-twitter"></i></a>
+                        <a
+                            class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 transition hover:bg-blue-500"><i
+                                class="fab fa-instagram"></i></a>
+                        <a
+                            class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 transition hover:bg-blue-500"><i
+                                class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-slate-700 pt-8 text-center">
+                <p class="text-slate-400">&copy; 2025 Penyewaan Rumah. Hak cipta dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript untuk Mengelola Data Properti -->
+    <script>
+        /**
+         * Database Properti
+         * Objek yang menyimpan data properti berdasarkan ID.
+         * Setiap properti memiliki nama, lokasi, harga, gambar, spesifikasi (beds, baths, garage, size), dan deskripsi.
+         */
+        const propertyDatabase = {
+            'apartemen': {
+                name: "Modern Apartment Margonda",
+                location: "Margonda, Depok",
+                price: "Rp 400 Jt",
+                image: "../../public/img/rumah2.jpeg",
+                beds: 2, baths: 1, garage: 1, size: 45,
+                desc: "Nikmati hunian vertikal modern di pusat kota Depok. Akses langsung ke pusat perbelanjaan dan hanya 5 menit jalan kaki ke stasiun UI. Dilengkapi smart home system, keamanan biometrik, dan pemandangan kota yang menakjubkan di malam hari."
+            },
+            'villa': {
+                name: "Luxury Villa Kemang",
+                location: "Kemang, Jakarta Selatan",
+                price: "Rp 1.2 M",
+                image: "../../public/img/rumah3.jpeg",
+                beds: 4, baths: 3, garage: 2, size: 350,
+                desc: "Villa mewah bergaya tropis di jantung Kemang. Private pool luas, taman asri, dan keamanan 24 jam. Sangat cocok untuk ekspatriat atau keluarga besar yang menginginkan ketenangan di tengah hiruk pikuk Jakarta Selatan."
+            },
+            'rumah': {
+                name: "Green House BSD City",
+                location: "BSD City, Tangerang",
+                price: "Rp 850 Jt",
+                image: "../../public/img/rumah1.jpeg",
+                beds: 3, baths: 2, garage: 1, size: 120,
+                desc: "Rumah minimalis modern dalam cluster eksklusif di BSD. Lingkungan hijau, row jalan lebar, dan dekat dengan akses tol serta sekolah internasional. Desain Scandinavian yang memaksimalkan cahaya alami dan sirkulasi udara."
+            }
+        };
+
+        /**
+         * Mengambil ID properti dari parameter URL.
+         * Jika parameter 'id' tidak ada, default ke 'apartemen'.
+         * @returns {string} ID properti yang akan ditampilkan
+         */
+        function getPropertyId() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id') || 'apartemen';
+        }
+
+        /**
+         * Memuat dan menampilkan data properti ke elemen HTML.
+         * Menggunakan ID dari URL untuk mengambil data dari propertyDatabase,
+         * kemudian mengupdate judul halaman, heading, spesifikasi, gambar, dll.
+         */
+        function loadPropertyData() {
+            const id = getPropertyId();
+            const data = propertyDatabase[id];
+
+            if (data) {
+                // --- KODE LAMA (Tetap) ---
+                document.title = `${data.name} - Penyewaan Rumah`;
+                document.getElementById('propTitle').innerText = data.name;
+                document.getElementById('propLocation').innerText = data.location;
+                document.getElementById('propPrice').innerText = data.price;
+                document.getElementById('propDesc').innerText = data.desc;
+
+                document.getElementById('propBed').innerText = data.beds;
+                document.getElementById('propBath').innerText = data.baths;
+                document.getElementById('propGarage').innerText = data.garage;
+                document.getElementById('propSize').innerText = data.size;
+
+                document.getElementById('mainImage').src = data.image;
+                document.getElementById('breadcrumbName').innerText = data.name;
+
+                // --- TAMBAHAN BARU: UPDATE LINK TOMBOL BOOKING ---
+                const btnBooking = document.getElementById('btnBooking');
+
+                if (btnBooking) {
+                    // Jika ID = 'villa', link menjadi 'booking.html?id=villa'
+                    btnBooking.href = `booking.html?id=${id}`;
+                }
+            }
+        }
+
+        // Jalankan fungsi loadPropertyData saat DOM telah dimuat sepenuhnya
+        window.addEventListener('DOMContentLoaded', loadPropertyData);
+    </script>
+</body>
+
+</html>
